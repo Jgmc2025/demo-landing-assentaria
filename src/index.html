@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserto de cadeira de palhinha | Assentaria (demonstração)</title>
+<meta name="description" content="Página de demonstração de uma oficina fictícia que troca assento de cadeira em palhinha, corda e tecido. Gire a cadeira, veja o conserto e monte o pedido.">
+<!-- Empresa fictícia: fora dos buscadores. Em site real, apague a linha abaixo. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4A9B3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Assentaria: projeto de demonstração">
+<meta property="og:description" content="Demonstração de página para uma oficina fictícia de assentos de cadeira.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="preload" href="./fontes/hepta-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<p class="aviso">Projeto de demonstração. Empresa fictícia.</p>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<main id="conteudo">
+  <section class="topo" data-cena="topo" aria-labelledby="titulo">
+    <header>
+      <a class="marca" href="#conteudo" translate="no"><img src="./favicon.svg" alt="" width="32" height="32">Assentaria</a>
+      <nav aria-label="Seções"><a href="#estrago">Estragos</a><a href="#conserto">Conserto</a><a href="#duvidas">Dúvidas</a></nav>
+      <a class="fino" href="#pedido">Montar pedido</a>
+    </header>
+    <h1 id="titulo"><span class="linha"><i>O assento</i></span> <span class="linha"><i>furou.</i></span> <span class="linha"><i>A cadeira</i></span> <span class="linha"><i>fica.</i></span></h1>
+    <div class="topo-texto">
+      <p>Trocamos assento de cadeira em palhinha, corda ou tecido.</p>
+      <a class="botao" href="#pedido">Montar meu pedido</a>
+    </div>
+    <div class="palco" data-palco="topo"><span class="mao">Arraste para girar</span></div>
+    <fieldset class="troca frente"><legend class="so-leitor">Material do assento</legend><div class="fita" data-material></div></fieldset>
+  </section>
+
+  <section class="estrago" id="estrago" data-cena="estrago" aria-labelledby="t-estrago">
+    <div class="miolo">
+      <div class="palco" data-palco="estrago"></div>
+      <div class="frente">
+        <h2 id="t-estrago">O que houve com ela?</h2>
+        <fieldset><legend class="so-leitor">Estrago da cadeira</legend><div class="gritos" data-estrago></div></fieldset>
+        <p class="resposta" id="r-estrago" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="conserto" id="conserto" data-cena="conserto" aria-labelledby="t-conserto">
+    <div class="preso">
+      <div class="palco" data-palco="conserto"></div>
+      <div class="frente">
+        <h2 id="t-conserto">Palhinha se faz fio por fio</h2>
+        <ol class="passos">
+          <li><h3>O assento velho sai inteiro</h3><p>Fio ressecado não aguenta emenda.</p></li>
+          <li><h3>Primeiro, os fios de pé</h3><p>Cada um passa por dois furos do aro.</p></li>
+          <li><h3>Depois, os deitados</h3><p>Aqui a trama ainda abre com o dedo.</p></li>
+          <li><h3>Tudo de novo, em par</h3><p>Dois fios por furo, nos dois sentidos.</p></li>
+          <li><h3>As diagonais travam</h3><p>São elas que seguram o peso.</p></li>
+          <li><h3>Um cordão fecha a borda</h3><p>Ele cobre os furos e prende as pontas.</p></li>
+        </ol>
+      </div>
+      <div class="trilho" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <section class="duvidas" id="duvidas" data-cena="duvidas" aria-labelledby="t-duvidas">
+    <div class="miolo">
+      <div class="lado"><h2 id="t-duvidas">Antes de mandar a foto</h2><div class="palco" data-palco="duvidas"></div></div>
+      <div class="frente lista">
+        <details name="d" open><summary><h3>Dá para remendar só o furo?</h3></summary><p>Na palhinha, não. Os fios em volta já estão ressecados e partem logo depois, por isso trocamos o assento inteiro.</p></details>
+        <details name="d"><summary><h3>Minha cadeira não tem furinhos. Serve palhinha?</h3></summary><p>Serve. Se houver um sulco em volta do assento, a palhinha entra em tela e fica presa por um cordão.</p></details>
+        <details name="d"><summary><h3>O que muda o preço?</h3></summary><p>O tamanho do assento, o material e o estado da madeira. Duas fotos bastam para calcular.</p></details>
+        <details name="d"><summary><h3>A palhinha nova fica da cor da antiga?</h3></summary><p>No começo fica mais clara e escurece com o tempo. Em jogo de cadeiras, a diferença aparece se você trocar uma só.</p></details>
+        <details name="d"><summary><h3>Como cuidar depois?</h3></summary><p>Pano pouco úmido, sem sol forte direto. E ninguém sobe na cadeira para trocar lâmpada.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido" data-cena="pedido" aria-labelledby="t-pedido">
+    <div class="miolo">
+      <div class="palco" data-palco="pedido"></div>
+      <form class="frente" id="form">
+        <h2 id="t-pedido">Quantas cadeiras?</h2>
+        <div class="conta" role="group" aria-label="Quantidade de cadeiras">
+          <button type="button" data-soma="-1" aria-label="Menos uma cadeira">−</button>
+          <output id="qtd" aria-live="polite">1</output>
+          <button type="button" data-soma="1" aria-label="Mais uma cadeira">+</button>
+        </div>
+        <fieldset><legend>Assento novo de</legend><div class="fita" data-material></div></fieldset>
+        <fieldset><legend>O que aconteceu</legend><div class="fita" data-estrago-curto></div></fieldset>
+        <p class="balao" id="msg"></p>
+        <button class="botao" type="submit">Ver como chega no WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><p>A Assentaria não existe. Nome, textos, cadeira e telefone foram criados para mostrar como fica uma página de serviço com pedido pronto no WhatsApp.</p></footer>
+
+<a class="botao flutua" href="#pedido">Montar meu pedido</a>
+
+<dialog id="janela" aria-labelledby="t-janela">
+  <h2 id="t-janela">Aqui abriria o WhatsApp</h2>
+  <p>Como é uma demonstração, nada é enviado. Em um site real, esta mensagem chegaria pronta para <b>00 00000-0000</b>:</p>
+  <p class="balao" id="msg2"></p>
+  <div class="dupla"><button type="button" class="botao" id="copiar">Copiar mensagem</button><button type="button" class="fino" id="voltar">Voltar à página</button></div>
+  <p id="aviso-copia" role="status"></p>
+</dialog>
+<noscript><style>.fita,.gritos,.mao,.conta,.palco,#form .botao{display:none}</style></noscript>
+<script src="./pagina.js" defer></script>
+</body>
+</html>

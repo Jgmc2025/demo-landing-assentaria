@@ -7,31 +7,32 @@
 A página avisa isso na faixa do topo e no rodapé, e tem `noindex` para ficar fora dos buscadores. O telefone é 00 00000-0000 e nenhum botão abre conversa: aparece só uma janela com a mensagem que seria enviada.
 
 ## O que ela faz
-- A cadeira do topo troca de material: palhinha, corda ou tecido.
-- A pessoa escolhe o estrago, o material e a quantidade, e a mensagem do pedido se monta sozinha.
-- Uma régua mostra o assento indo do estragado ao pronto.
-- O texto aparece mesmo sem JavaScript.
+- A cadeira é um modelo 3D de verdade, criado em código: a pessoa gira com o dedo ou o mouse.
+- Troca de material ao toque: a palhinha, a corda ou o tecido nasce fio por fio.
+- Mostra três estragos na própria cadeira: furou, afundou e soltou.
+- A rolagem trança o assento, passo a passo, até o cordão da borda.
+- O pedido se monta sozinho, e as cadeiras aparecem na cena conforme a quantidade.
+- Sem placa de vídeo, a página usa uma imagem. Para quem pede menos movimento, tudo fica parado e legível. O texto aparece mesmo sem JavaScript.
 
-Feita com React, TypeScript, Vite e Tailwind CSS.
+Feita com HTML, CSS, JavaScript e three.js. Sem modelo baixado, sem foto de banco.
 
 ## Ver no computador
-Precisa do Node 22 ou mais novo.
+A pasta `docs` é a página pronta. Para gerar de novo (Node 22 ou mais novo):
 ```
 npm install
 npm run build
 ```
-Abra `dist/index.html` com dois cliques. A pasta `dist` não vem no repositório: o comando acima a cria. A pasta `docs` é uma cópia dela, a que está no ar. Para ver enquanto edita, use `npm run dev`.
 
 ## Alterar
-- Textos e pedido: `src/pedido.ts` e as listas no início de `src/App.tsx`
-- Cores, letras e botões: `src/index.css`
-- Desenhos: `src/Cadeira.tsx` e `src/Trama.tsx`
+- Textos: `src/index.html`; materiais, estragos e mensagem do pedido: início de `src/pagina.js`
+- Cores, letras e movimento: `src/estilo.css`
+- Cadeira, trama, luz e câmera: `src/cena.js`
 
 ## Virar site de verdade
-1. Em `src/pedido.ts`, preencha `NUMERO_WHATSAPP` só com dígitos (55, DDD e número) e troque `TELEFONE`.
+1. No início de `src/pagina.js`, preencha `WHATSAPP` só com dígitos (55, DDD e número).
 2. Retire a faixa do topo e o texto do rodapé, e troque o nome.
-3. Em `index.html`, troque título e descrição e apague a linha `noindex`.
+3. Em `src/index.html`, troque título e descrição e apague a linha `noindex`.
 4. Confirme com o dono cada resposta das dúvidas. As de agora são texto de exemplo.
 
 ## Direitos
-Desenhos e textos próprios. As letras Hepta Slab e Hanken Grotesk (SIL OFL) chegam pelo npm. React, React DOM, Scheduler e Tailwind CSS têm licença MIT. Os textos das licenças estão em `public/licencas/` e vão para `dist/licencas/`: mantenha essa pasta ao publicar.
+Cadeira, desenhos e textos próprios. As letras Hepta Slab e Hanken Grotesk têm licença SIL OFL e a three.js, licença MIT. Os textos das licenças vão em `docs/licencas/`: mantenha essa pasta ao publicar.
