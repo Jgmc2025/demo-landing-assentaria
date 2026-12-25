@@ -15,6 +15,8 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preload" href="./fontes/hepta-slab-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./estilo.css">
+<!-- Sem esta classe os seis passos do conserto aparecem em lista, à vista de todos -->
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("trama")</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -33,7 +35,7 @@
       <p>Trocamos assento de cadeira em palhinha, corda ou tecido.</p>
       <a class="botao" href="#pedido">Montar meu pedido</a>
     </div>
-    <div class="palco" data-palco="topo"><span class="mao">Arraste para girar</span></div>
+    <div class="palco" data-palco="topo" aria-label="Girar a cadeira"><span class="mao" aria-hidden="true">Arraste para girar</span></div>
     <fieldset class="troca frente"><legend class="so-leitor">Material do assento</legend><div class="fita" data-material></div></fieldset>
   </section>
 
@@ -44,6 +46,7 @@
         <h2 id="t-estrago">O que houve com ela?</h2>
         <fieldset><legend class="so-leitor">Estrago da cadeira</legend><div class="gritos" data-estrago></div></fieldset>
         <p class="resposta" id="r-estrago" aria-live="polite"></p>
+        <noscript><dl><dt>Furou</dt><dd>O assento velho sai inteiro e um novo entra no lugar.</dd><dt>Afundou</dt><dd>Refazemos com o fio esticado de borda a borda.</dd><dt>Soltou</dt><dd>Limpamos o encaixe antes de prender o assento novo.</dd></dl></noscript>
       </div>
     </div>
   </section>
@@ -84,6 +87,7 @@
       <div class="palco" data-palco="pedido"></div>
       <form class="frente" id="form">
         <h2 id="t-pedido">Quantas cadeiras?</h2>
+        <noscript><p>Para montar o pedido aqui, ligue o JavaScript do navegador. Em um site real, este seria o lugar do telefone: <b class="fone">00 00000-0000</b>. Conte quantas cadeiras são, o material e o estrago.</p></noscript>
         <div class="conta" role="group" aria-label="Quantidade de cadeiras">
           <button type="button" data-soma="-1" aria-label="Menos uma cadeira">−</button>
           <output id="qtd" aria-live="polite">1</output>
@@ -104,12 +108,12 @@
 
 <dialog id="janela" aria-labelledby="t-janela">
   <h2 id="t-janela">Aqui abriria o WhatsApp</h2>
-  <p>Como é uma demonstração, nada é enviado. Em um site real, esta mensagem chegaria pronta para <b>00 00000-0000</b>:</p>
+  <p>Como é uma demonstração, nada é enviado. Em um site real, esta mensagem chegaria pronta para <b class="fone">00 00000-0000</b>:</p>
   <p class="balao" id="msg2"></p>
   <div class="dupla"><button type="button" class="botao" id="copiar">Copiar mensagem</button><button type="button" class="fino" id="voltar">Voltar à página</button></div>
   <p id="aviso-copia" role="status"></p>
 </dialog>
-<noscript><style>.fita,.gritos,.mao,.conta,.palco,#form .botao{display:none}</style></noscript>
-<script src="./pagina.js" defer></script>
+<noscript><style>h1 i,h2{animation:none!important}#form noscript p{max-width:48ch}#cena,.mao,.palco,fieldset,.conta,.resposta,.balao,#form .botao,.flutua{display:none!important}.topo .palco{display:block!important;background:url("./cadeira.webp") 50%/contain no-repeat}.estrago .miolo,.pedido .miolo,.preso{height:auto!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}.preso .frente{grid-column:1!important;grid-row:auto!important}@media(max-width:360px){.pedido{background:#eb9ba7!important}}</style></noscript>
+<script src="./pagina.js" defer onerror="document.documentElement.classList.remove('trama')"></script>
 </body>
 </html>

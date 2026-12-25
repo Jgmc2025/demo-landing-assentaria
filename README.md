@@ -9,10 +9,10 @@ A página avisa isso na faixa do topo e no rodapé, e tem `noindex` para ficar f
 ## O que ela faz
 - A cadeira é um modelo 3D de verdade, criado em código: a pessoa gira com o dedo ou o mouse.
 - Troca de material ao toque: a palhinha, a corda ou o tecido nasce fio por fio.
-- Mostra três estragos na própria cadeira: furou, afundou e soltou.
+- Mostra três estragos na própria cadeira: furou, afundou e soltou. O estrago escolhido acompanha a cadeira até o conserto.
 - A rolagem trança o assento, passo a passo, até o cordão da borda.
 - O pedido se monta sozinho, e as cadeiras aparecem na cena conforme a quantidade.
-- Sem placa de vídeo, a página usa uma imagem. Para quem pede menos movimento, tudo fica parado e legível. O texto aparece mesmo sem JavaScript.
+- Sem placa de vídeo, entram imagens da própria cadeira, uma para cada material e estrago. Para quem pede menos movimento, tudo fica parado e legível. O texto aparece mesmo sem JavaScript, e as setas do teclado também giram a cadeira.
 
 Feita com HTML, CSS, JavaScript e three.js. Sem modelo baixado, sem foto de banco.
 

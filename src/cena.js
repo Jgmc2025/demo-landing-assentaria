@@ -174,7 +174,7 @@ export function criar(canvas, avisar) {
   const chao = new Mesh(new PlaneGeometry(120, 120).rotateX(-Math.PI / 2), new ShadowMaterial({ color: '#1a0710', opacity: 0.27 })); chao.receiveShadow = true; cena.add(chao)
 
   /* estado: alvo e valor que persegue o alvo */
-  const alvo = { g: { palhinha: 1, corda: 0, tecido: 0 }, furou: 0, afundou: 0, soltou: 0, n: 1, giro: 0, modo: 'livre', p: 0 }
+  const alvo = { g: { palhinha: 1, corda: 0, tecido: 0 }, furou: 1, afundou: 0, soltou: 0, velho: false, n: 1, giro: 0, modo: 'livre', p: 0 }
   const val = { giro: 0, vel: 0 }
   let vista = { cx: 0, cy: 0, h: 500, w: 500, az: -28, el: 12, H: 10.4, y: 4.4, op: 1 }, atual = null, L = 1, A = 1, pedido = 0, antes = 0, calmo = false, leve = 1, lentos = 0, vistos = 0
   const LUGAR = [[0, 0, 0], [4.9, -1.6, 18], [-4.9, -1.6, -20], [2.5, -6.0, 8], [-2.6, -6.0, -10], [7.4, -6.6, 24]]
@@ -198,27 +198,28 @@ export function criar(canvas, avisar) {
       let mexeu = false
       if (roteiro) {
         const g = nome === 'palhinha' ? clamp((p - 0.24) / 0.58, 0, 1) : 0
-        mexeu = persegue(t, 'g', g, dt, 14); for (const k of ['furou', 'afundou', 'soltou']) mexeu = persegue(t, k, 0, dt, 14) || mexeu
+        mexeu = persegue(t, 'g', g, dt, 14)
       } else {
-        const a = alvo.g[nome]; mexeu = reto(t, 'g', a, dt / (a ? 1.7 : 0.45))
-        for (const k of ['furou', 'afundou', 'soltou']) mexeu = persegue(t, k, alvo[k], dt, 6) || mexeu
+        const a = alvo.velho ? 0 : alvo.g[nome]; mexeu = reto(t, 'g', a, dt / (a ? 1.7 : 0.45))
       }
       if (mexeu) { t.sujo = true; vivo = true }
     }
-    const cai = roteiro ? clamp((p - 0.06) / 0.16, 0, 1) : 1
-    if (persegue(velha, 'cai', cai * cai, dt, 16)) { velha.sujo = true; vivo = true }
+    // o assento velho leva o estrago escolhido e só ele: sai inteiro antes de o novo nascer
+    const cai = roteiro ? clamp((p - 0.06) / 0.16, 0, 1) : alvo.velho ? 0 : 1
+    let mudou = persegue(velha, 'cai', cai * cai, dt, roteiro ? 16 : 9)
+    for (const k of ['furou', 'afundou', 'soltou']) mudou = persegue(velha, k, alvo[k], dt, 6) || mudou
+    if (mudou) { velha.sujo = true; vivo = true }
     for (const t of todas) t.atualizar()
 
     // almofada e cordão nascem no fim
-    const tec = tramas.tecido, inch = suave((tec.g - 0.62) / 0.38), pal = tramas.palhinha, fecha = Math.max(suave((pal.g - 0.9) / 0.1) * (1 - pal.soltou * 0.0), velha.cai < 0.03 ? 1 : 0)
-    const amassa = Math.max(tec.afundou * 0.62, 0)
+    const tec = tramas.tecido, inch = suave((tec.g - 0.62) / 0.38), pal = tramas.palhinha, fecha = Math.max(suave((pal.g - 0.9) / 0.1), velha.cai < 0.03 ? 1 : 0)
     for (const [i, c] of cadeiras.entries()) {
       if (persegue(c, 'n', i < alvo.n ? 1 : 0, dt, 7)) vivo = true
       c.fora.visible = c.n > 0.004; if (!c.fora.visible) continue
       const e = i ? 0.7 + 0.3 * suave(c.n) : 1; c.g.scale.setScalar(e * (i ? Math.min(1, c.n * 3) : 1)); c.g.position.y = i ? (1 - suave(c.n)) * 3.4 : 0
       c.borrao.scale.setScalar(Math.max(0.01, c.n)); 
-      c.almofada.visible = c.vivo.visible = inch > 0.002; c.almofada.scale.set(1, Math.max(0.01, inch * (1 - amassa)), 1); c.vivo.visible = inch > 0.3; c.vivo.scale.setScalar(0.94 + 0.06 * inch)
-      c.cordao.visible = fecha > 0.002; c.cordao.scale.setScalar(Math.max(0.01, 0.9 + 0.1 * fecha)); c.cordao.material = velha.cai < 0.03 && roteiro ? canaVelha : cana
+      c.almofada.visible = c.vivo.visible = inch > 0.002; c.almofada.scale.set(1, Math.max(0.01, inch), 1); c.vivo.visible = inch > 0.3; c.vivo.scale.setScalar(0.94 + 0.06 * inch)
+      c.cordao.visible = fecha > 0.002; c.cordao.scale.setScalar(Math.max(0.01, 0.9 + 0.1 * fecha)); c.cordao.material = velha.cai < 0.03 ? canaVelha : cana
       for (let k = 1; k < c.copias.length + 0; k++) if (i) c.copias[k].visible = todas[k].malha.visible
       if (i) c.copias[0].visible = todas[0].malha.visible
     }
@@ -230,10 +231,13 @@ export function criar(canvas, avisar) {
     if (Math.abs(val.vel) > 0.02) { alvo.giro += val.vel * dt; val.vel *= Math.exp(-dt * 3.2); vivo = true }
     if (persegue(val, 'giro', alvo.giro, dt, 12)) vivo = true
     const az = degToRad(atual.az + val.giro)
-    cadeiras.forEach((c, i) => { const q = LUGAR[i]; c.fora.position.set(q[0], 0, q[1]); c.fora.rotation.y = -az + degToRad(q[2]) })
+    // o grupo fica centrado pelas cadeiras à vista, seja par ou ímpar
+    let esq = 0, dir = 0; cadeiras.forEach((c, i) => { const x = LUGAR[i][0] * suave(c.n); esq = Math.min(esq, x); dir = Math.max(dir, x) })
+    const meio = (esq + dir) / 2
+    cadeiras.forEach((c, i) => { const q = LUGAR[i]; c.fora.position.set(q[0] - meio, 0, q[1]); c.fora.rotation.y = -az + degToRad(q[2]) })
     const f = degToRad(cam.fov) / 2, largura = Math.min(1, cadeiras.reduce((s, c, i) => s + (i ? c.n : 0), 0))
     // com mais cadeiras a caixa abre para caber todas na largura
-    const fila = cadeiras.reduce((s, c, i) => Math.max(s, c.n * (Math.abs(LUGAR[i][0]) + 3.1)), 3.1), precisa = fila * 2 * (atual.h / Math.max(1, atual.w))
+    const fila = (dir - esq) / 2 + 3.7, precisa = fila * 2 * (atual.h / Math.max(1, atual.w))
     const H = lerp(atual.H, Math.max(atual.H * 1.12, precisa), largura)
     const dist = H / (2 * Math.tan(f)) * (A / Math.max(40, atual.h)), el = degToRad(atual.el)
     cam.aspect = L / A; cam.near = Math.max(1, dist - 40); cam.far = dist + 80
@@ -255,6 +259,7 @@ export function criar(canvas, avisar) {
     recomecar() { for (const t of Object.values(tramas)) { t.g = 0; t.sujo = true } sujar() },
     estrago(e) { alvo.furou = +(e === 'furou'); alvo.afundou = +(e === 'afundou'); alvo.soltou = +(e === 'soltou'); sujar() },
     modo(m, p = 0) { if (alvo.modo !== m || alvo.p !== p) { alvo.modo = m; alvo.p = p; sujar() } },
+    velho(x) { if (alvo.velho !== x) { alvo.velho = x; sujar() } },
     quantas(n) { alvo.n = n; sujar() },
     girar(d) { val.vel = 0; alvo.giro += d; sujar() }, soltar(vel) { val.vel = clamp(vel, -420, 420); sujar() },
     aprumar() { alvo.giro = Math.round(alvo.giro / 360) * 360; val.vel = 0; sujar() },
